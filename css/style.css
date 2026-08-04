@@ -212,7 +212,10 @@ h1, h2, h3 { line-height: 1.15; }
     animation: scroll-bounce 1.8s ease-in-out infinite;
     transition: color var(--transition), border-color var(--transition), background var(--transition);
 }
-.scroll-cue:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+/* Only fill on real hover devices; on touch, :hover sticks after a tap */
+@media (hover: hover) {
+    .scroll-cue:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+}
 @keyframes scroll-bounce {
     0%, 100% { transform: translateX(-50%) translateY(0); }
     50% { transform: translateX(-50%) translateY(6px); }
@@ -471,7 +474,9 @@ h1, h2, h3 { line-height: 1.15; }
 .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- Footer ---------- */
-footer { padding: 30px 0 48px; border-top: 1px solid var(--line); }
+/* Add the bottom safe-area inset so the last line clears the iOS Safari
+   bottom toolbar / home indicator (content sits under it with viewport-fit=cover) */
+footer { padding: 30px 0 calc(48px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .footer-inner {
     display: flex;
     justify-content: space-between;
