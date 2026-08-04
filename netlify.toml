@@ -1,5 +1,7 @@
 [build]
   publish = "."
+  # Static HTML site — no build step. Overrides the UI's "npm run build".
+  command = ""
 
 [[headers]]
   for = "/*"
