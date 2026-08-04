@@ -183,10 +183,13 @@ h1, h2, h3 { line-height: 1.15; }
 .hero {
     position: relative;
     /* Fit one screen minus the header and both safe-area insets, so the scroll
-       cue clears the home indicator and stays visible when Safari's toolbar is
-       expanded on first load. */
+       cue clears the home indicator and stays visible. Use dvh, not svh: iOS
+       Chrome misreports 100svh as the toolbar-hidden height, which makes the
+       hero taller than the visible area and pushes the bottom-anchored cue off
+       screen. dvh tracks the current viewport, keeping the cue visible whether
+       the toolbar is expanded or collapsed. */
     min-height: calc(100vh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    min-height: calc(100svh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    min-height: calc(100dvh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     justify-content: center;
