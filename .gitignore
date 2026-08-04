@@ -1,4 +1,7 @@
 *.DS_Store
-css/style.css
-css/style.css.map
-node_modules
+node_modules/
+*.map
+
+# Generated working docs (not part of the published site)
+/homepage-suggestions.pdf
+/stijn-adams-cv.pdf

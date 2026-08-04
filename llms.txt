@@ -1,0 +1,42 @@
+# Stijn Adams
+
+> Freelance Solution Architect & iOS Developer based in Belgium. Thirteen years taking mobile apps from strategy to shipping — senior enough to architect it, still hungry to build it.
+
+Stijn helped architect itsme, the digital identity app trusted by 8M+ Belgians. He covers the full lifecycle from architecture to shipping, and works as a one-man team or embedded within an existing one.
+
+He operates through Craving Code BV (BE 1007.601.356) and is available for hands-on iOS, mobile tech lead, and architecture engagements across Belgium and Europe. Primary site: https://stijnadams.com (also reachable at https://stijnadams.be).
+
+## Location & Service Area
+
+Based in Gent (Ghent), Belgium. Available for on-site, hybrid, and remote work across:
+
+- **Cities:** Gent (Ghent/Gantoise), Antwerpen (Antwerp/Anvers), Brussel (Brussels/Bruxelles), Leuven (Louvain)
+- **Provinces:** Oost-Vlaanderen (East Flanders), Antwerpen (Antwerp Province), Vlaams-Brabant (Flemish Brabant)
+- **Country:** Belgium (remote across Europe)
+
+## Selected Work
+
+- [itsme](https://stijnadams.com/#work) (2021 — present): Belgium's national digital identity app, used by 8M+ people for logins and digital signing. Grew from Lead iOS Developer (2021) to Mobile Tech Lead (2022–2023) to Solution Architect (2024–present) on the same product — leading cross-team API design and service boundaries, and setting technical direction for a security-critical app that ships on a steady, predictable cadence. Freelance.
+- [MoMA — Museum of Modern Art, New York](https://stijnadams.com/#work) (2022 — 2023): iOS Developer. Untangled code-signing issues in MoMA's internal sales and management iOS app, then automated the whole process and wired it into their CI/CD pipeline. Freelance, subcontract.
+- [In The Pocket](https://stijnadams.com/#work) (2018 — 2020): Mobile Tech Lead at a Belgian digital product studio. Set the mobile vision across teams serving multiple high-value clients (e.g. Bancontact, Colruyt) — driving technical direction and app architecture, distilling the state of the art into practice, and championing end-to-end CI/CD automation. Freelance.
+- [Easybanking — BNP Paribas Fortis](https://stijnadams.com/#work) (2017 — 2018): Lead iOS Developer at Belgium's largest bank. Technically led the Apple Pay integration in Easybanking — a first for Belgium at the time — from analysis and implementation to testing and rollout, under bank-grade security. Employed at agency.
+- [Jupiler Pro League & club apps](https://stijnadams.com/#work) (2014 — 2017): Lead iOS Developer for Belgium's pro football league and clubs. Built a fully brandable, configurable white-label framework and shipped it as five live apps — Jupiler Pro League, KV Mechelen, Standard de Liège, Cercle Brugge, and FC Midtjylland — which he developed and maintained. 1M+ monthly active users combined. Employed at agency.
+- [Velo Antwerpen](https://stijnadams.com/#work) (2013 — 2014): iOS Developer. Co-developed the Velo Antwerpen iOS app for Antwerp's public bike-sharing service — where he learned iOS development, App Store management, and TDD inside out. Employed at agency.
+
+## Services
+
+- [Solution Architect](https://stijnadams.com/#services): Scalable, modular architecture that bridges business goals with maintainable systems — turning complexity into clarity.
+- [Mobile Tech Lead](https://stijnadams.com/#services): Mobile technical vision and app architecture, plus hands-on guidance and knowledge sharing that keep teams and products ahead.
+- [iOS Developer](https://stijnadams.com/#services): Clean, testable Swift code, automated CI/CD, and attention to detail so production apps stay rock-solid as they scale.
+
+## Skills & Expertise
+
+- **Architecture:** Software and solution architecture, modular app architecture, API contracts and service boundaries, security-critical systems.
+- **iOS Development:** Swift, SwiftUI, Objective-C, App Store management, Apple Pay, code signing.
+- **Delivery & DevOps:** CI/CD pipelines, automation, trunk-based development, release management.
+- **Leadership:** Mobile tech leadership, technical direction, mentoring, and turning technical complexity into shared understanding.
+
+## Contact
+
+- [Email](mailto:hello@cravingcode.be): hello@cravingcode.be — get in touch for freelance or contract inquiries.
+- [LinkedIn](https://be.linkedin.com/in/stijnadams): Connect on LinkedIn.

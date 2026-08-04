@@ -1,147 +1,81 @@
 ;(function () {
-	'use strict';
+    'use strict';
 
-	// Menu
-	var preventScrollOnMenuTap = function() {
-		$('body').on('click', '.js-sa-menu', function(event) {
-			event.preventDefault();
-		});
-	};
+    // Progressive enhancement flag: the work cards render expanded by default
+    // so their content survives without JS; this class lets the CSS collapse
+    // them only once the script has actually run.
+    document.documentElement.classList.add('js');
 
-	var scrollToSectionOnMenuItemTap = function() {
-		$('#navbar a:not([class="external"])').click(function(event) {
-            event.preventDefault();
+    /* ---------- Mobile menu ---------- */
+    var toggle = document.querySelector('.menu-toggle');
+    var nav = document.getElementById('nav');
 
-			var section = $(this).data('nav-section'),
-                dataSection = $('[data-section="' + section + '"]');
-
-            scrollToDataSection(dataSection)
-		    hideNavBar()
-		    
-		    return false;
-		});
-    };
-    
-    var scrollToDataSection = function(dataSection) {
-        if (!dataSection.length) return
-
-        var body = $('html, body'),
-            dataSectionTop = dataSection.offset().top;
-
-        body.animate({
-            scrollTop: dataSectionTop - 16
-        }, 500);
+    function setMenu(open) {
+        nav.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     }
 
-    var hideNavBar = function() {
-        $('.navbar-collapse').collapse('hide');
-    }
-
-	// Window Scroll
-	var windowScroll = function() {
-        var header = $('#navigation'),
-            navBar = $('#navbar'),
-            headerMarginTop = parseInt(header.css("marginTop").replace('px', '')),
-            navBarHeight = navBar.height();
-
-        if (headerMarginTop == 0) {
-            header.addClass('navbar-fixed-top');
-            return
-        } 
-
-		$(window).on('scroll', function() {
-            var isNavBarFixed = header.hasClass('navbar-fixed-top'),
-                scrollOffsetY = $(this).scrollTop();
-
-			if ( scrollOffsetY > headerMarginTop) {
-				header.addClass('navbar-fixed-top');
-			} else if ( scrollOffsetY <= (headerMarginTop + navBarHeight) && isNavBarFixed) {
-				header.removeClass('navbar-fixed-top');
-			}
+    if (toggle && nav) {
+        toggle.addEventListener('click', function () {
+            setMenu(toggle.getAttribute('aria-expanded') !== 'true');
         });
-    };
 
-    $(window).resize(function() {
-        var window = $(window),
-            header = $('#navigation');
-        
-        header.removeClass('navbar-fixed-top');
-        $(window).off('scroll');
+        // Close on link click
+        nav.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () { setMenu(false); });
+        });
 
-        var navBar = $('#navbar'),
-            headerMarginTop = parseInt(header.css("marginTop").replace('px', '')),
-            navBarHeight = navBar.height();
+        // Close on Escape
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+                setMenu(false);
+                toggle.focus();
+            }
+        });
 
-		var isNavBarFixed = header.hasClass('navbar-fixed-top'),
-            scrollOffsetY = $(this).scrollTop();
-
-        if ( scrollOffsetY > headerMarginTop) {
-            header.addClass('navbar-fixed-top');
-        } else if ( scrollOffsetY <= (headerMarginTop + navBarHeight) && isNavBarFixed) {
-            header.removeClass('navbar-fixed-top');
-        }
-
-        windowScroll();
-    })
-	
-    // Scroll triggers
-    var listenToScrollTrigger = function() {
-        $('a.js-scroll-trigger[href*="#"]:not([href="#"])').click(function() {
-            event.preventDefault()
-            
-            var isThisHostName = location.hostname == this.hostname;
-            var isThisPathName = location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '');
-            var isLocalTarget = isThisHostName && isThisPathName
-
-            if (!isLocalTarget) return
-            var target = $('[data-section=' + this.hash.slice(1) + ']');
-
-            if (!target.length) return
-            scrollToDataSection(target)
-            hideNavBar()
-            
-            return false;
+        // Close on outside tap
+        document.addEventListener('click', function (e) {
+            if (toggle.getAttribute('aria-expanded') === 'true' &&
+                !nav.contains(e.target) && !toggle.contains(e.target)) {
+                setMenu(false);
+            }
         });
     }
 
-    // Helpers
-    function insertEmail() {
-        $('a[href^="js-sa-mailme"]').each(function(){ 
-            $(this).attr("href", "ma" + "ilt" + "o" + ":" + makeEmail());
-        });
-        $('.js-sa-mail-placeholder').each(function(){ 
-            $(this).text(makeEmail());
-        });
+    /* ---------- Expandable work cards ---------- */
+    function toggleCard(card, header, open) {
+        card.classList.toggle('open', open);
+        header.setAttribute('aria-expanded', String(open));
+        var detail = document.getElementById(header.getAttribute('aria-controls'));
+        if (detail) detail.setAttribute('aria-hidden', String(!open));
     }
 
-    function makeEmail() {
-        var user = "hello",
-            at = String.fromCharCode(Math.pow(2,6)),
-            domain = "cravingcode",
-            extension = "be";
-
-        return user + at + domain + '.' + extension
-    }
-
-    function addUserInteractionFeedback() {
-        $('a').on('touchstart', function(e){
-            $(this).addClass('touching');
+    var headers = document.querySelectorAll('.work-card-header');
+    headers.forEach(function (header) {
+        var card = header.closest('.work-card');
+        // Collapse by default now that JS drives the disclosure, syncing the
+        // ARIA state away from the expanded no-JS baseline.
+        toggleCard(card, header, false);
+        header.addEventListener('click', function () {
+            toggleCard(card, header, !card.classList.contains('open'));
         });
-         
-        $('a').on('touchend', function(e){
-            $(this).removeClass('touching');
-        });
-    }
-
-	$(function(){
-		preventScrollOnMenuTap();
-		scrollToSectionOnMenuItemTap();
-        listenToScrollTrigger();
-
-        windowScroll();
-
-        insertEmail();
-
-        addUserInteractionFeedback();
     });
+
+    /* ---------- Featured card (itsme) fold ---------- */
+    var featured = document.querySelector('.work-featured');
+    var featuredHeader = document.querySelector('.work-featured-header');
+    if (featured && featuredHeader) {
+        featuredHeader.addEventListener('click', function () {
+            var open = !featured.classList.contains('open');
+            featured.classList.toggle('open', open);
+            featuredHeader.setAttribute('aria-expanded', String(open));
+            var detail = document.getElementById(featuredHeader.getAttribute('aria-controls'));
+            if (detail) detail.setAttribute('aria-hidden', String(!open));
+        });
+    }
+
+    /* ---------- Dynamic copyright year ---------- */
+    var yearEl = document.getElementById('year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
 }());
