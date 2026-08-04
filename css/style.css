@@ -103,6 +103,8 @@ h1, h2, h3 { line-height: 1.15; }
     -webkit-backdrop-filter: saturate(1.6) blur(10px);
     backdrop-filter: saturate(1.6) blur(10px);
     border-bottom: 1px solid var(--line);
+    /* Reserve the notch/Dynamic Island area so the header clears it on viewport-fit=cover devices */
+    padding-top: env(safe-area-inset-top);
 }
 .header-inner {
     display: flex;
@@ -180,8 +182,8 @@ h1, h2, h3 { line-height: 1.15; }
 /* ---------- Hero ---------- */
 .hero {
     position: relative;
-    min-height: calc(100vh - 66px);
-    min-height: calc(100svh - 66px);
+    min-height: calc(100vh - 66px - env(safe-area-inset-top));
+    min-height: calc(100svh - 66px - env(safe-area-inset-top));
     display: flex;
     flex-direction: column;
     justify-content: center;
