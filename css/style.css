@@ -112,7 +112,7 @@ h1, h2, h3 { line-height: 1.15; }
     justify-content: space-between;
     min-height: 66px;
 }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.01em; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.01em; }
 .brand-avatar { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
 
 .header-right { display: flex; align-items: center; gap: 32px; }
@@ -182,12 +182,9 @@ h1, h2, h3 { line-height: 1.15; }
 /* ---------- Hero ---------- */
 .hero {
     position: relative;
-    /* Fit one screen minus the header and both safe-area insets, so the scroll
-       cue clears the home indicator and stays visible. Use dvh, not svh: iOS
-       Chrome misreports 100svh as the toolbar-hidden height, which makes the
-       hero taller than the visible area and pushes the bottom-anchored cue off
-       screen. dvh tracks the current viewport, keeping the cue visible whether
-       the toolbar is expanded or collapsed. */
+    /* Fit one screen minus the header and both safe-area insets. Use dvh, not
+       svh: iOS Chrome misreports 100svh as the toolbar-hidden height, which
+       overshoots the visible area; dvh tracks the current viewport. */
     min-height: calc(100vh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     min-height: calc(100dvh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     display: flex;
@@ -196,11 +193,12 @@ h1, h2, h3 { line-height: 1.15; }
     padding: 48px 0 96px;
     scroll-margin-top: 100px;
 }
+/* Desktop scroll cue. Mobile hides it (browser toolbars overlap the bottom) and
+   shows the in-flow "View my work" button instead. */
 .scroll-cue {
     position: absolute;
     left: 50%;
-    /* Keep the cue a clear 28px above the home indicator on notched devices */
-    bottom: calc(28px + env(safe-area-inset-bottom));
+    bottom: 28px;
     transform: translateX(-50%);
     display: flex;
     align-items: center;
@@ -208,34 +206,40 @@ h1, h2, h3 { line-height: 1.15; }
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    color: var(--muted);
+    color: var(--accent);
     background: var(--paper);
-    border: 1px solid var(--line);
+    border: 1px solid var(--accent);
     animation: scroll-bounce 1.8s ease-in-out infinite;
-    transition: color var(--transition), border-color var(--transition);
+    transition: color var(--transition), border-color var(--transition), background var(--transition);
 }
-.scroll-cue:hover { color: var(--ink); border-color: var(--ink); }
+.scroll-cue:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
 @keyframes scroll-bounce {
     0%, 100% { transform: translateX(-50%) translateY(0); }
     50% { transform: translateX(-50%) translateY(6px); }
 }
+/* Button is the mobile-only affordance; the arrow covers desktop */
+.hero-cta { display: none; }
 .hero-content {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr);
     grid-template-areas:
-        "slogan photo"
-        "headline headline"
-        "intro intro";
+        "photo name"
+        "photo headline"
+        ".     intro"
+        ".     cta";
     column-gap: 44px;
+    row-gap: 24px;
     align-items: start;
+    justify-content: center;
 }
+/* Center the portrait on the whole name + role identity cluster, not the name alone */
 .hero-photo { grid-area: photo; align-self: center; }
-.hero-headline { grid-area: headline; margin-top: clamp(40px, 5vw, 56px); }
+.hero-headline { grid-area: headline; margin-top: 0; }
 .hero-photo img {
     width: 180px; height: 180px;
     border-radius: 50%;
     object-fit: cover;
-    box-shadow: 0 0 0 1px var(--line);
+    box-shadow: 0 0 0 1px var(--line), 0 22px 45px -22px rgba(24, 26, 32, 0.28);
 }
 .kicker {
     font-size: 12px;
@@ -244,17 +248,17 @@ h1, h2, h3 { line-height: 1.15; }
     color: var(--muted);
     margin: 0 0 12px;
 }
-.hero-display {
-    grid-area: slogan;
-    align-self: center;
-    font-family: var(--serif);
-    font-weight: 400;
-    font-size: clamp(2.5rem, 8vw, 3.25rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+.hero-name {
+    grid-area: name;
+    font-family: var(--sans);
+    font-weight: 700;
+    font-size: clamp(2.75rem, 10vw, 4.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    color: var(--accent);
     margin: 0;
 }
-.hero-display .v { color: var(--accent); }
 .hero-title {
     font-size: clamp(1.15rem, 2.6vw, 1.45rem);
     font-weight: 600;
@@ -273,6 +277,9 @@ h1, h2, h3 { line-height: 1.15; }
     margin: 0;
 }
 .hero-intro .itsme { color: var(--itsme); font-weight: 600; }
+.hero-cta { grid-area: cta; margin-top: 8px; }
+.hero-cta .btn-outline { border-color: var(--accent); color: var(--accent); }
+.hero-cta .btn-outline:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 
 /* ---------- Sections ---------- */
 .section { padding: clamp(84px, 9vw, 96px) 0; scroll-margin-top: 0; }
@@ -478,17 +485,21 @@ footer { padding: 30px 0 48px; border-top: 1px solid var(--line); }
 @media (max-width: 720px) {
     .menu-toggle { display: block; }
 
+    /* Swap the desktop arrow for the always-visible button on mobile */
+    .scroll-cue { display: none; }
+    .hero-cta { display: block; }
+
     .hero-content {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
-            "slogan slogan"
-            "photo headline"
-            "intro intro";
-        column-gap: 18px;
-        row-gap: 24px;
+            "photo"
+            "name"
+            "headline"
+            "intro"
+            "cta";
+        row-gap: clamp(1rem, 4vw, 1.5rem);
     }
-    .hero-content { margin-bottom: 164px; }
-    .hero-display { margin-bottom: clamp(48px, 15vw, 64px); }
+    .hero-name { margin-bottom: 0; }
     .hero-headline { margin-top: 0; align-self: center; }
     .hero-title { margin-bottom: 0; }
     .hero-photo img { width: 92px; height: 92px; }
