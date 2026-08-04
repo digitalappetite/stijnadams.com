@@ -182,8 +182,11 @@ h1, h2, h3 { line-height: 1.15; }
 /* ---------- Hero ---------- */
 .hero {
     position: relative;
-    min-height: calc(100vh - 66px - env(safe-area-inset-top));
-    min-height: calc(100svh - 66px - env(safe-area-inset-top));
+    /* Fit one screen minus the header and both safe-area insets, so the scroll
+       cue clears the home indicator and stays visible when Safari's toolbar is
+       expanded on first load. */
+    min-height: calc(100vh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    min-height: calc(100svh - 66px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -193,7 +196,8 @@ h1, h2, h3 { line-height: 1.15; }
 .scroll-cue {
     position: absolute;
     left: 50%;
-    bottom: max(28px, env(safe-area-inset-bottom));
+    /* Keep the cue a clear 28px above the home indicator on notched devices */
+    bottom: calc(28px + env(safe-area-inset-bottom));
     transform: translateX(-50%);
     display: flex;
     align-items: center;
