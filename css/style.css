@@ -471,7 +471,9 @@ h1, h2, h3 { line-height: 1.15; }
 .contact-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
 
 /* ---------- Footer ---------- */
-footer { padding: 30px 0 48px; border-top: 1px solid var(--line); }
+/* Add the bottom safe-area inset so the last line clears iOS Safari's
+   bottom toolbar / home indicator (content sits under it with viewport-fit=cover) */
+footer { padding: 30px 0 calc(48px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); }
 .footer-inner {
     display: flex;
     justify-content: space-between;
